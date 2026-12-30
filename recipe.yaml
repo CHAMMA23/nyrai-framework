@@ -1,0 +1,170 @@
+$engine: 3
+$onesync: on
+name: NYRA-I Framework
+version: 1.0.0
+author: TEAM NOVYRA
+description: >-
+  NYRA-I competitive PvP framework: every resource (core, UI, game modes, ranked, shop, admin),
+  all MLOs/maps, the custom weapons pack, loadscreen and assets, each from its own repository.
+  The clothing pack is not included: copy resources/[assets]/clothing into the server after the install.
+
+tasks:
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-assets
+    ref: main
+    dest: ./resources/[assets]/assets
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-cfx_onx_mp_faces
+    ref: main
+    dest: ./resources/[assets]/cfx_onx_mp_faces
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-fonts
+    ref: main
+    dest: ./resources/[assets]/fonts
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-loadscreen
+    ref: main
+    dest: ./resources/[assets]/loadscreen
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-localpeds
+    ref: main
+    dest: ./resources/[assets]/localpeds
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-maps
+    ref: main
+    dest: ./resources/[assets]/maps
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-playerids
+    ref: main
+    dest: ./resources/[assets]/playerids
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-weapons
+    ref: main
+    dest: ./resources/[assets]/weapons
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-appearance
+    ref: main
+    dest: ./resources/[core]/appearance
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-core
+    ref: main
+    dest: ./resources/[core]/core
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-ui
+    ref: main
+    dest: ./resources/[core]/ui
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-admin
+    ref: main
+    dest: ./resources/[nyra-i]/admin
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-aimtraining
+    ref: main
+    dest: ./resources/[nyra-i]/aimtraining
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-battlepass
+    ref: main
+    dest: ./resources/[nyra-i]/battlepass
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-callingcards
+    ref: main
+    dest: ./resources/[nyra-i]/callingcards
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-devmenu
+    ref: main
+    dest: ./resources/[nyra-i]/devmenu
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-discord
+    ref: main
+    dest: ./resources/[nyra-i]/discord
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-friends
+    ref: main
+    dest: ./resources/[nyra-i]/friends
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-gamechat
+    ref: main
+    dest: ./resources/[nyra-i]/gamechat
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-gamemodes
+    ref: main
+    dest: ./resources/[nyra-i]/gamemodes
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-gangclothing
+    ref: main
+    dest: ./resources/[nyra-i]/gangclothing
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-hopouts
+    ref: main
+    dest: ./resources/[nyra-i]/hopouts
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-killclips
+    ref: main
+    dest: ./resources/[nyra-i]/killclips
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-misc
+    ref: main
+    dest: ./resources/[nyra-i]/misc
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-patches
+    ref: main
+    dest: ./resources/[nyra-i]/patches
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-perks
+    ref: main
+    dest: ./resources/[nyra-i]/perks
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-profanity
+    ref: main
+    dest: ./resources/[nyra-i]/profanity
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-ranked
+    ref: main
+    dest: ./resources/[nyra-i]/ranked
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-safezones
+    ref: main
+    dest: ./resources/[nyra-i]/safezones
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-shop
+    ref: main
+    dest: ./resources/[nyra-i]/shop
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-sns
+    ref: main
+    dest: ./resources/[nyra-i]/sns
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-weaponcosmetics
+    ref: main
+    dest: ./resources/[nyra-i]/weaponcosmetics
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-oxmysql
+    ref: main
+    dest: ./resources/[standalone]/oxmysql
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-ox_lib
+    ref: main
+    dest: ./resources/[standalone]/ox_lib
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-pma-voice
+    ref: main
+    dest: ./resources/[standalone]/pma-voice
+
+  # Database: txAdmin creates the database you chose, then the schema is imported into it.
+  - action: download_github
+    src: https://github.com/CHAMMA23/nyrai-framework
+    ref: main
+    dest: ./tmp/recipe
+  - action: connect_database
+  - action: query_database
+    file: ./tmp/recipe/install.sql
+
+  # server.cfg with your license key, database and admin filled in by txAdmin.
+  - action: move_path
+    src: ./tmp/recipe/server.cfg
+    dest: ./server.cfg
+  - action: replace_string
+    mode: all_vars
+    file: ./server.cfg
+  - action: remove_path
+    path: ./tmp
