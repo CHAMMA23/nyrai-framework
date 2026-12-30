@@ -2,7 +2,7 @@ $engine: 3
 $onesync: on
 name: NYRA-I Framework
 version: 1.0.0
-author: TEAM NOVYRA
+author: CHAMMA23
 description: >-
   NYRA-I competitive PvP framework: every resource (core, UI, game modes, ranked, shop, admin),
   all MLOs/maps, the custom weapons pack, loadscreen and assets, each from its own repository.
@@ -152,7 +152,7 @@ tasks:
 
   # Database: txAdmin creates the database you chose, then the schema is imported into it.
   - action: download_github
-    src: https://github.com/CHAMMA23/nyrai-framework
+    src: https://github.com/CHAMMA23/nyrai-recipe
     ref: main
     dest: ./tmp/recipe
   - action: connect_database
